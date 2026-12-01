@@ -1,0 +1,231 @@
+.winter-greeting { display: none; }
+
+.winter-theme {
+  --accent: #f3cf97;
+  --accent-hover: #ffe2af;
+  --winter-frost: #a9d8e5;
+  --winter-line: #5a768287;
+}
+
+.winter-theme #main {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+}
+
+.winter-theme .homepage-utility .language-switcher a[aria-current] {
+  color: var(--accent);
+  background: #23322f;
+  border-color: #62735d;
+}
+
+.winter-theme .studio-intro {
+  min-height: clamp(28rem, 42vw, 37rem);
+  padding-block: clamp(4rem, 8vw, 8rem);
+}
+
+.winter-theme .studio-intro::before,
+.winter-theme .studio-intro::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  block-size: clamp(35rem, 54vw, 60rem);
+  pointer-events: none;
+}
+
+.winter-theme .studio-intro::before {
+  z-index: -2;
+  background:
+    linear-gradient(90deg, #08142160, #09132324 56%, #0913230e),
+    url("winter-village-wide.webp") center 48% / cover no-repeat;
+  mask-image: linear-gradient(180deg, #000a, #000 14%, #000 65%, transparent);
+}
+
+.winter-theme .studio-intro::after {
+  z-index: -1;
+  opacity: .48;
+  background-image:
+    radial-gradient(1.7px 1.7px at 18px 26px, #f8fcffad 87%, transparent),
+    radial-gradient(1.2px 1.2px at 68px 45px, #ccecffbf 87%, transparent),
+    radial-gradient(1.1px 1.1px at 52px 83px, #f0f8ffa6 87%, transparent);
+  background-size: 147px 107px, 181px 159px, 223px 167px;
+  mask-image: linear-gradient(180deg, transparent, #000 19%, #000 61%, transparent 93%);
+}
+
+.winter-theme .winter-greeting {
+  display: inline;
+  margin-inline-start: .55rem;
+  padding-inline-start: .55rem;
+  border-inline-start: 1px solid #e8c68b75;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.winter-theme .hero-description {
+  color: #e0ebf4;
+  text-shadow: 0 1px 8px #081421;
+}
+
+.winter-theme .studio-intro .studio-title {
+  text-shadow: 0 4px 30px #07111b99;
+}
+
+.winter-theme .released-apps {
+  position: relative;
+  border-color: #86a39b85;
+  background: radial-gradient(ellipse at 92% 0%, #2c493b8c, transparent 75%), #101e2cf2;
+  box-shadow: 0 20px 55px #030c15ab, inset 0 1px #daece027;
+}
+
+.winter-theme .released-apps-grid a {
+  background: #0c1a28d9;
+  border-color: #91a8a548;
+}
+
+.winter-theme .released-apps-grid a:hover,
+.winter-theme .released-apps-grid a:focus-visible {
+  background: #1d3139;
+  border-color: var(--accent);
+}
+
+.winter-theme :is(#services, #app, #deep-vein, #app-support, #studio, #support, #questions, .footer) {
+  --winter-glow: #305b7378;
+  position: relative;
+  isolation: isolate;
+}
+
+.winter-theme :is(#services, #app, #deep-vein, #app-support, #studio, #support, #questions, .footer)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 83% 18%, var(--winter-glow), transparent 68%),
+    radial-gradient(ellipse at 6% 60%, #22486748, transparent 64%);
+  mask-image: linear-gradient(180deg, transparent, #000 19%, #000 80%, transparent);
+}
+
+.winter-theme :is(#services, #studio, #support) { --winter-glow: #495c3578; }
+.winter-theme :is(#services, #app-support, #studio, #support, .footer) { border-color: var(--winter-line); }
+
+.winter-theme :is(.service-card, .app-support-grid li, .project-invitation, .game-card, .qr-card) {
+  border-color: var(--winter-line);
+  background: linear-gradient(145deg, #213a43, #111e2d 63%);
+}
+
+.winter-theme .studio-section {
+  background: linear-gradient(120deg, #13292e, #112333 66%);
+}
+
+.winter-theme .support-section {
+  background: linear-gradient(120deg, #142d32, #152337 72%);
+}
+
+.winter-theme :is(.support-button, .support-button:hover) { color: #141d23; background: var(--accent); }
+.winter-theme .support-copy { min-inline-size: 0; }
+.winter-theme .footer { background: #0f2027; }
+
+.winter-theme :is(.released-apps, #deep-vein, #studio, #support)::after {
+  content: "";
+  position: absolute;
+  inset-block-start: var(--winter-detail-top, .4rem);
+  inset-inline-end: var(--winter-detail-edge, .8rem);
+  inline-size: clamp(79px, 10vw, 132px);
+  aspect-ratio: 1;
+  z-index: 1;
+  pointer-events: none;
+  background: url("winter-details.webp") var(--winter-detail) / 200% 200% no-repeat;
+  filter: drop-shadow(0 6px 12px #07131d99);
+}
+
+.winter-theme .released-apps {
+  --winter-detail: 100% 0%;
+  --winter-detail-top: -3.4rem;
+}
+
+.winter-theme #deep-vein { --winter-detail: 0% 100%; }
+.winter-theme #studio { --winter-detail: 0% 0%; }
+.winter-theme #support { --winter-detail: 100% 100%; }
+.winter-theme :is(#studio, #support) { --winter-detail-edge: max(.8rem, calc((100% - 1250px) / 2)); }
+
+@media (max-width: 760px) {
+  .winter-theme .studio-intro {
+    min-height: 0;
+    gap: 1.5rem;
+    padding-block: 1.85rem 2.8rem;
+  }
+
+  .winter-theme .studio-intro::before,
+  .winter-theme .studio-intro::after { block-size: clamp(37rem, 144vw, 49rem); }
+
+  .winter-theme .studio-intro::before {
+    background:
+      linear-gradient(90deg, #08142186, #09132346 48%, #0913231c),
+      url("winter-village-portrait.webp") center 55% / cover no-repeat;
+    mask-image: linear-gradient(180deg, #000b, #000 15%, #000 75%, transparent);
+  }
+
+  .winter-theme .winter-greeting {
+    display: block;
+    width: fit-content;
+    padding: 0;
+    margin: 0;
+    border: 0;
+  }
+
+  .winter-theme .studio-intro .eyebrow { flex-wrap: wrap; }
+
+  .winter-theme .released-apps {
+    --winter-detail-top: -2rem;
+    --winter-detail-edge: .3rem;
+  }
+
+  .winter-theme .released-apps-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .38rem;
+  }
+
+  .winter-theme .released-apps-grid a {
+    display: grid;
+    grid-template-columns: 2.15rem minmax(0, 1fr) .65rem;
+    grid-template-rows: auto auto;
+    align-items: center;
+    gap: .06rem .62rem;
+    min-height: 48px;
+    padding: .38rem .55rem;
+  }
+
+  .winter-theme .released-apps-grid img {
+    grid-row: 1 / span 2;
+    width: 2.15rem;
+    margin: 0;
+    border-radius: 7px;
+  }
+
+  .winter-theme .released-apps-grid strong,
+  .winter-theme .released-apps-grid small { grid-column: 2; }
+
+  .winter-theme .released-apps-grid a::after {
+    content: "";
+    grid-area: 1 / 3 / span 2;
+    justify-self: center;
+    inline-size: .37rem;
+    block-size: .37rem;
+    border-block-start: 1px solid var(--winter-frost);
+    border-inline-end: 1px solid var(--winter-frost);
+    rotate: 45deg;
+  }
+
+  .winter-theme :is(.released-apps, #deep-vein, #studio, #support)::after { inline-size: clamp(69px, 22vw, 101px); }
+  .winter-theme .support-copy h2 { font-size: clamp(1.8rem, 8.7vw, 2.45rem); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .winter-theme .studio-intro::after { animation: winter-snowfall 4s ease-out both; }
+}
+
+@keyframes winter-snowfall {
+  from { background-position: 0 -33px, 0 -49px, 0 -20px; }
+  to { background-position: 0 0, 0 0, 0 0; }
+}
