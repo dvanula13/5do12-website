@@ -5,6 +5,7 @@
   --accent-hover: #ffe2af;
   --winter-frost: #a9d8e5;
   --winter-line: #5a768287;
+  --winter-trim: linear-gradient(135deg, #edc990 0%, #bb996baa 16%, #87a78e96 40%, #597d708c 70%, #dfb879bf 100%);
 }
 
 .winter-theme #main {
@@ -72,20 +73,18 @@
 
 .winter-theme .released-apps {
   position: relative;
-  border-color: #86a39b85;
-  background: radial-gradient(ellipse at 92% 0%, #2c493b8c, transparent 75%), #101e2cf2;
+  --winter-card-fill: radial-gradient(ellipse at 92% 0%, #29473a, #101e2c 76%);
   box-shadow: 0 20px 55px #030c15ab, inset 0 1px #daece027;
 }
 
 .winter-theme .released-apps-grid a {
-  background: #0c1a28d9;
-  border-color: #91a8a548;
+  --winter-card-fill: linear-gradient(#101e2a, #0c1926);
 }
 
 .winter-theme .released-apps-grid a:hover,
 .winter-theme .released-apps-grid a:focus-visible {
-  background: #1d3139;
-  border-color: var(--accent);
+  --winter-card-fill: linear-gradient(#20353b, #192e37);
+  --winter-card-trim: linear-gradient(var(--accent), var(--accent));
 }
 
 .winter-theme :is(#services, #app, #deep-vein, #app-support, #studio, #support, #questions, .footer) {
@@ -109,9 +108,16 @@
 .winter-theme :is(#services, #studio, #support) { --winter-glow: #495c3578; }
 .winter-theme :is(#services, #app-support, #studio, #support, .footer) { border-color: var(--winter-line); }
 
-.winter-theme :is(.service-card, .app-support-grid li, .project-invitation, .game-card, .qr-card) {
-  border-color: var(--winter-line);
-  background: linear-gradient(145deg, #213a43, #111e2d 63%);
+.winter-theme :is(.released-apps, .released-apps-grid a, .service-card, .app-support-grid li, .project-invitation, .game-card, .qr-card) {
+  border-color: transparent;
+  background:
+    var(--winter-card-fill, linear-gradient(145deg, #213a43, #111e2d 63%)) padding-box,
+    var(--winter-card-trim, var(--winter-trim)) border-box;
+}
+
+.winter-theme :is(.process-steps li, .work-example, .app-showcase, .phone, .game-gallery img,
+  .studio-art, .qr-link, .service-icon, .service-tags span, .menu-toggle, .visit-counter-panel) {
+  border-color: #d7b486ad #688e7d8f #c2a3718c #8cae91a1;
 }
 
 .winter-theme .studio-section {
